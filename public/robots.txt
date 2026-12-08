@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-
-Sitemap: https://lalit-shirsath-portfolio-008.vercel.app/sitemap.xml

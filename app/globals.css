@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import './jack-logo.css';
+
+@theme {
+  --font-sans: var(--font-poppins), 'Mukta', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  --font-script: var(--font-vibes), Georgia, serif;
+  --color-ink: #05070a;
+  --color-brand: #2dd4bf;
+  --color-brand-2: #a78bfa;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-rev: marquee-rev var(--marquee-duration, 40s) linear infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-shine: shine 3s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes aurora {
+  0% { transform: translate3d(-10%, -5%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) rotate(20deg) scale(1.15); }
+  100% { transform: translate3d(-4%, 10%, 0) rotate(-10deg) scale(1.05); }
+}
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+@layer base {
+  html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { background: var(--color-ink); color: #e5e7eb; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: #2dd4bf; color: #000; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #05070a; }
+  ::-webkit-scrollbar-thumb { background: #134e4a; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2dd4bf; }
+  section[id] { scroll-margin-top: 5rem; }
+}
+
+@utility text-gradient {
+  background: linear-gradient(110deg, #5eead4 0%, #a78bfa 40%, #5eead4 60%, #f0abfc 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@utility glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@utility bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Spotlight card: a soft glow follows the pointer (--x/--y set from JS) */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(45, 212, 191, 0.14), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+.marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.group\/marquee:hover .pause-on-hover { animation-play-state: paused; }
+
+/* Chat markdown */
+.jack-md p { margin: 0 0 .5rem; }
+.jack-md p:last-child { margin-bottom: 0; }
+.jack-md ul, .jack-md ol { margin: .25rem 0 .5rem; padding-left: 1.1rem; list-style: disc; }
+.jack-md ol { list-style: decimal; }
+.jack-md li { margin: .15rem 0; }
+.jack-md a { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+.jack-md strong { font-weight: 600; color: #0a0a0a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
